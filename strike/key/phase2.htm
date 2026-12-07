@@ -1,0 +1,67 @@
+<html>
+<head>
+<title>Hurricane Strike!</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+<script language="JavaScript"> 
+<!--
+//this section contains the window open/close stuff for the child windows opened by GetURL calls in the .swf
+
+var newWindow=null;
+
+function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+
+	if (newWindow != null){
+    	     if (!newWindow.closed) {
+               newWindow.close(); 
+         	 }
+    }
+
+	URL = URLtoOpen;
+	WN = windowName;
+	WF = windowFeatures;
+
+	setTimeout("openWin2(URL,WN,WF)",100) //Kludge to accomodate Netscrape
+}
+	
+function openWin2(URL,WN,WF){
+	newWindow=window.open(URL, WN, WF);
+    newWindow.focus();
+}
+
+function closer() {
+  if (newWindow != null && newWindow.open) newWindow.close();
+}
+
+function setFocus() {
+	if(document.layers){
+		document.theFlashObject.focus()
+	}
+	else if(document.getElementById){
+		document.getElementById("theFlashObject").focus()
+	}
+	else if(document.all){
+		document.all["theFlashObject"].focus()
+	}	
+}
+function bonk(){
+
+	setFocus();
+}
+// -->
+</SCRIPT>
+<script src="../../ruffle-setup.js"></script>
+<script src="../../ruffle/ruffle.js"></script>
+</head>
+<body bgcolor="#000000" text="#000000"  onLoad="setFocus()" onUnload="closer()" onFocus="setFocus()">
+<object name="theFlashObject" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=5,0,0,0"
+ id=intro width=790 height=571>
+  <param name=movie value="phase2.swf">
+  <param name=loop value=false>
+  <param name=quality value=best>
+  <param name=bgcolor value=#000000>
+  <embed name="theFlashObject" id="theFlashObject" src="phase2.swf" loop=false quality=high bgcolor=#000000  width=790 height=571 swliveconnect=true type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash"></embed> 
+</object>
+</body>
+</html>

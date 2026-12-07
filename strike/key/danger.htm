@@ -1,0 +1,76 @@
+<HTML>
+<HEAD>
+<TITLE>Danger Zone</TITLE>
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+<SCRIPT language="JavaScript"> 
+<!--
+//this section contains the window open/close stuff for the child windows opened by GetURL calls in the .swf
+
+var newWindow=null;
+function hoser() {
+		window.close();
+		self.focus();
+		theFlashObject.focus();
+}
+function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+
+	if (newWindow != null){
+    	     if (!newWindow.closed) {
+               newWindow.close(); 
+         	 }
+    }
+
+	URL = URLtoOpen;
+	WN = windowName;
+	WF = windowFeatures;
+
+	setTimeout("openWin2(URL,WN,WF)",100) //Kludge to accomodate Netscrape
+}
+	
+function openWin2(URL,WN,WF){
+	newWindow=window.open(URL, WN, WF);
+    newWindow.focus();
+}
+
+function closer() {
+  if (newWindow != null && newWindow.open) newWindow.close();
+  opener.focus();
+}
+
+function setFocus() {
+	if(document.layers){
+		document.theFlashObject.focus()
+	}
+	else if(document.getElementById){
+		document.getElementById("theFlashObject").focus()
+	}
+	else if(document.all){
+		document.all["theFlashObject"].focus()
+	}	
+}
+function bonk(){
+
+	setFocus();
+}
+// -->
+</SCRIPT>
+<script src="../../ruffle-setup.js"></script>
+<script src="../../ruffle/ruffle.js"></script>
+</HEAD>
+<BODY bgcolor="#000000" onUnload="opener.focus()" onLoad="theFlashObject.focus();" onFocus="theFlashObject.focus();">
+<DIV align="center">
+  <P> 
+    <OBJECT name="theFlashObject" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=5,0,0,0"
+ id=intro width=550 height=400>
+      <PARAM name=movie value="danger.swf">
+      <PARAM name=loop value=false>
+      <PARAM name=quality value=best>
+      <PARAM name=bgcolor value=#000000>
+      <EMBED name="theFlashObject" id="theFlashObject" src="danger.swf" loop=false quality=high bgcolor=#000000  width=550 height=400 swliveconnect=true type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash"></EMBED> 
+    </OBJECT>
+  </P>
+  </DIV>
+</BODY>
+</HTML>

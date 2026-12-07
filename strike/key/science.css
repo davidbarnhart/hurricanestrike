@@ -1,0 +1,18 @@
+body {  font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366; background-attachment: fixed; background-image: url(../orig/images/menu/tile_p.gif); background-repeat: repeat}
+a:link	 {Font-Family : Arial, Helvetica, san-serif; font-size : 11pt; Color : #6633FF}
+a:visited {Font-Family : Arial, Helvetica, san-serif; font-size : 11pt; Color : #9900FF}
+a:active	 {Font-Family : Arial, Helvetica, san-serif; font-size : 11pt; Color : #FF3366; background: white}
+a:hover	 {Font-Family : Arial, Helvetica, san-serif; font-size : 11pt; Color : #FF3366}
+h1 {  font-family: Arial, Helvetica, sans-serif; font-size: 18pt; font-style: normal; font-weight: bold; font-variant: small-caps; color: #CC3399}
+h2 {  font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-style: italic; font-weight: normal; font-variant: small-caps; color: #CC3399}
+h3 {  font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-style: normal; font-weight: normal; color: #CC3366}
+h4 {  font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: bold; font-weight: normal; color: #CC3366}
+em {  font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: italic; font-weight: bolder; color: #663399}
+img {  border: #9999CC; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px}
+p {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}
+b {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11pt; font-weight: bold}
+li {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}
+lo {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}
+ol {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}
+ul {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}
+td {font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-style: normal; font-weight: normal; color: #333366;}

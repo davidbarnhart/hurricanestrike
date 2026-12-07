@@ -1,0 +1,13 @@
+body {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-style: normal; font-weight: bold; color: #CCCCFF; background-color: #330033}
+:link	 {Font-Family : Arial, Helvetica, san-serif; font-size : 10pt; Color : #9900FF}
+:active	 {Font-Family : Arial, Helvetica, san-serif; font-size : 10pt; Color : #FF3366}
+:visited {Font-Family : Arial, Helvetica, san-serif; font-size : 10pt; Color : #6633FF}
+h1 {  font-family: Arial, Helvetica, sans-serif; font-size: 18pt; font-style: normal; font-weight: bold; font-variant: small-caps; color: #FFFF99}
+h2 {  font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-style: italic; font-weight: normal; font-variant: small-caps; color: #FF0066}
+h3 {  font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-style: italic; font-weight: bold; color: #FF0066}
+em {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-style: italic; font-weight: bolder; color: #CCFFFF}
+img {  border: #CC3399; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px}
+td {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #CCCCFF}
+p {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #CCCCFF}
+.stem {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #FFFF99}
+.itemtext {  font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #CCCCFF;}

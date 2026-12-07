@@ -1,0 +1,47 @@
+<html>
+<head>
+<title>Hurricane Strike!</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+<script language="JavaScript"> 
+<!--
+//this section contains the window open/close stuff for the child windows opened by GetURL calls in the .swf
+
+var newWindow=null;
+
+function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+
+	if (newWindow != null){
+    	     if (!newWindow.closed) {
+               newWindow.close(); 
+         	 }
+    }
+
+	URL = URLtoOpen;
+	WN = windowName;
+	WF = windowFeatures;
+
+	setTimeout("openWin2(URL,WN,WF)",100) //Kludge to accomodate Netscrape
+}
+	
+function openWin2(URL,WN,WF){
+	newWindow=window.open(URL, WN, WF);
+    newWindow.focus();
+}
+
+function closer() {
+  if (newWindow != null && newWindow.open) newWindow.close();
+}
+// -->
+</SCRIPT>
+<script src="../../ruffle-setup.js"></script>
+<script src="../../ruffle/ruffle.js"></script>
+</head>
+<body bgcolor="#000000" text="#000000" onUnload="closer()">
+<OBJECT classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0"
+ ID=intro WIDTH=790 HEIGHT=571>
+ <PARAM NAME=movie VALUE="intro.swf"> <PARAM NAME=loop VALUE=false> <PARAM NAME=quality VALUE=high> <PARAM NAME=bgcolor VALUE=#000000> <EMBED src="intro.swf" loop=false quality=high bgcolor=#000000  WIDTH=790 HEIGHT=571 swLiveConnect=true NAME=intro TYPE="application/x-shockwave-flash" PLUGINSPAGE="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash"></EMBED>
+</OBJECT>
+</body>
+</html>

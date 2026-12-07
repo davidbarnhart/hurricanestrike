@@ -1,0 +1,42 @@
+<HTML>
+<HEAD>
+<TITLE>Danger Zone</TITLE>
+<script src="../../ruffle-setup.js"></script>
+<script src="../../ruffle/ruffle.js"></script>
+</HEAD>
+<BODY bgcolor="#000000">
+<SCRIPT LANGUAGE=JavaScript>
+<!--
+var InternetExplorer = navigator.appName.indexOf("Microsoft") != -1;
+// Handle all the the FSCommand messages in a Flash movie
+function danger_DoFSCommand(command, args) {
+  var dangerObj = InternetExplorer ? danger : document.danger;
+  //
+  // my code follows... (d.o.)
+  //
+
+var msg = "Exit Danger Zone?";
+if (confirm(msg)) {self.close()};
+
+}
+// Hook for Internet Explorer 
+if (navigator.appName && navigator.appName.indexOf("Microsoft") != -1 && 
+	  navigator.userAgent.indexOf("Windows") != -1 && navigator.userAgent.indexOf("Windows 3.1") == -1) {
+	document.write('<SCRIPT LANGUAGE=VBScript\> \n');
+	document.write('on error resume next \n');
+	document.write('Sub danger_FSCommand(ByVal command, ByVal args)\n');
+	document.write('  call danger_DoFSCommand(command, args)\n');
+	document.write('end sub\n');
+	document.write('</SCRIPT\> \n');
+}
+//-->
+</SCRIPT>
+<center>
+<OBJECT classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=5,0,0,0"
+ ID=danger WIDTH=100% HEIGHT=100%>
+ <PARAM NAME=movie VALUE="danger.swf"> <PARAM NAME=quality VALUE=high> <PARAM NAME=bgcolor VALUE=#000000> <EMBED src="danger.swf" quality=high bgcolor=#000000  WIDTH=550 HEIGHT=400	swLiveConnect=true NAME=danger TYPE="application/x-shockwave-flash" PLUGINSPAGE="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash"></EMBED>
+  </OBJECT>
+</center>
+</BODY>
+</HTML>

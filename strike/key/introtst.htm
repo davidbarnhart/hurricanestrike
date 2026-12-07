@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>Hurricane Strike!</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<link rel="stylesheet" href="../misc/strike.css"></link>
+<script language="JavaScript"> 
+<!--
+	//theBrowser = navigator.userAgent;
+	//alert(theBrowser);
+	//theApp = navigator.appName;
+	//alert(theApp);
+	
+//this block of code, written by Carl W., does sniffing and opens pdf worksheets or html with embedded pdf for windows IE.
+var isIE = (navigator.appVersion.indexOf("MSIE") != -1);
+	//alert(isIE);
+function nav1(page) {
+
+	if ((navigator.userAgent.indexOf('Windows') != -1) && (isIE == true)) {
+		var thePage = page + ".htm";
+	} else {
+		var thePage = page + ".pdf";
+	}
+	openPdfWin(thePage);
+}
+
+function openPdfWin(the_url){
+   var link_win = window.open(the_url, 'new_win', 'width=700,height=480,scrollbars,menubar,resizable,toolbar,status,location');
+   link_win.focus();
+   }
+   
+//this section contains the window open/close stuff for the child windows opened by GetURL calls in the .swf   
+var newWindow=null;
+function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+
+	if (newWindow != null){
+    	     if (!newWindow.closed) {
+               newWindow.close(); 
+         	 }
+    }
+
+	URL = URLtoOpen;
+	WN = windowName;
+	WF = windowFeatures;
+
+	setTimeout("openWin2(URL,WN,WF)",100) //Kludge to accomodate Netscrape
+}
+	
+function openWin2(URL,WN,WF){
+	newWindow=window.open(URL, WN, WF);
+    newWindow.focus();
+}
+
+function closer() {
+  if (newWindow != null && newWindow.open) newWindow.close();
+}
+
+function setFocus() {
+/*
+	if(document.layers){
+		document.theFlashObject.focus()
+	}
+	//else if(document.getElementById){
+		//document.getElementById("theFlashObject").focus()
+	//}
+	else if(document.all){
+		document.all["theFlashObject"].focus()
+	}	
+	*/
+}
+function bonk(){
+
+	setFocus();
+}
+// -->
+</SCRIPT>
+<script src="../../ruffle-setup.js"></script>
+<script src="../../ruffle/ruffle.js"></script>
+</head>
+<body bgcolor="#000000" text="#000000"  onLoad="setFocus()" onUnload="closer()" onFocus="setFocus()">
+<object name="theFlashObject" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=5,0,0,0"
+ id=intro width=790 height=571 tabindex="1">
+  <param name=movie value="intro.swf">
+  <param name=loop value=false>
+  <param name=quality value=best>
+  <param name=bgcolor value=#000000>
+  <embed name="theFlashObject" id="theFlashObject" src="intro.swf" loop=false quality=high bgcolor=#000000  width=790 height=571 swliveconnect=true type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash"></embed> 
+</object>
+</body>
+</html>

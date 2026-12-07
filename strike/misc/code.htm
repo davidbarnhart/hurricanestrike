@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body>
+<h2>JavaScript to include in the &quot;parent&quot; file:</h2>
+<pre>
+<p>&lt;script language=&quot;JavaScript&quot;&gt;<br>
+&lt;!-- //this section contains the window open/close stuff for the child windows opened by GetURL calls in the .swf
+
+var newWindow=null;<br>
+function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+	 if (newWindow != null){
+	  	if (!newWindow.closed) {
+	  		newWindow.close();
+		}
+    }</p><p> 	URL = URLtoOpen;
+  	WN = windowName;
+  	WF = windowFeatures;</p><p> 	setTimeout(&quot;openWin2(URL,WN,WF)&quot;,100) //Kludge to accomodate Netscrape 
+}</p>
+<p>function openWin2(URL,WN,WF){
+  newWindow=window.open(URL, WN, WF);
+  newWindow.focus();
+}</p>
+<p>function closer() {
+  if ((newWindow != null) &amp;&amp; newWindow.open) 
+  newWindow.close();
+}<br>
+// --&gt;<br>&lt;/SCRIPT&gt;<br>
+&lt;/head&gt;<br>&lt;body onLoad=&quot;theFlashObject.focus();&quot; onFocus=&quot;theFlashObject.focus();&quot;&gt;</p></pre>
+<h2>ActionScript code to include in the parent (opener) swf:</h2>
+<pre>on (release) { 
+   getURL(&quot;javascript:openNewWindow('HTM_FILENAME',WINDOW_NAME,'width=???,height=???,resizable=yes,toolbar=no,status=no,scrollbars=no,location=yes,left=1,top=1')&quot;, &quot;_self&quot;);
+}</pre>
+<h2>Body of the &quot;opened&quot; child file, which holds the swf:</h2>
+<pre><p>&lt;body onUnload=&quot;if (opener) {opener.focus();}&quot; onLoad=&quot;theFlashObject.focus();&quot; onFocus=&quot;theFlashObject.focus();&quot;&gt;
+&lt;p&gt; 
+&lt;OBJECT classid=&quot;clsid:D27CDB6E-AE6D-11cf-96B8-444553540000&quot; codebase=&quot;http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0&quot; 
+  name=&quot;theFlashObject&quot; width=&quot;???&quot; height=&quot;???&quot; align=&quot;top&quot; id=&quot;theFlashObject&quot; swliveconnect=&quot;true&quot;&gt;
+	&lt;param name=movie value=&quot;SWF_FILENAME_ GOES HERE&quot;&gt;
+	&lt;param name=loop value=false&gt;
+	&lt;param name=quality value=best&gt;
+	&lt;param name=bgcolor value=#BGCOLOR_GOES_HERE&gt;
+
+	&lt;embed src=&quot;SWF_FILENAME_ GOES HERE&quot; loop=false quality=high bgcolor=#BGCOLOR_GOES_HERE 
+		name=&quot;theFlashObject&quot; 
+		width=&quot;???&quot; height=&quot;???&quot; 
+  		swliveconnect=&quot;true&quot; 
+		type=&quot;application/x-shockwave-flash&quot; 
+  		pluginspage=&quot;http://www.macromedia.com/go/getflashplayer&quot;&gt;&lt;/embed&gt; 
+&lt;/object&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;javascript:if (confirm('Close this window?')) {self.close()};&quot;, &quot;_self&quot;);&quot;&gt;Close this window&lt;/a&gt;.&lt;/p&gt;<br>
+&lt;/body&gt; </p></pre>
+</body>
+</html>
